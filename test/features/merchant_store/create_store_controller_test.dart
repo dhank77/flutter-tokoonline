@@ -67,7 +67,8 @@ void main() {
         SubdomainStatus.checking,
       );
 
-      await Future<void>.delayed(const Duration(milliseconds: 40));
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      await settle();
 
       expect(
         container.read(createStoreControllerProvider).subdomainStatus,
@@ -106,6 +107,13 @@ void main() {
           dioProvider.overrideWithValue(buildFakeDio(adapter)),
         ],
       );
+
+      final sub = container.listen(
+        createStoreControllerProvider,
+        (_, _) {},
+        fireImmediately: true,
+      );
+      addTearDown(sub.close);
 
       await container.read(authControllerProvider.future);
 

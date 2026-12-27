@@ -177,8 +177,9 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                           : const Text('Daftar & Lanjut Buat Toko'),
                     ),
                     const SizedBox(height: AppSpacing.md),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         const Text('Sudah punya akun?'),
                         TextButton(

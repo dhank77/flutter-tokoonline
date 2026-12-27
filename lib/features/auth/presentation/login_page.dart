@@ -179,8 +179,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       label: const Text('Lanjutkan dengan Google'),
                     ),
                     const SizedBox(height: AppSpacing.lg),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         const Text('Belum punya akun?'),
                         TextButton(
