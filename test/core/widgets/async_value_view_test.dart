@@ -37,7 +37,10 @@ void main() {
     await tester.pumpWidget(
       _wrap(
         AsyncValueView<String>(
-          value: const AsyncError(NetworkException('offline'), StackTrace.empty),
+          value: const AsyncError(
+            NetworkException('offline'),
+            StackTrace.empty,
+          ),
           onRetry: () => retried++,
           data: (value) => Text(value),
         ),

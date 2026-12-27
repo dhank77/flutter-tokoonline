@@ -35,7 +35,9 @@ abstract final class AppTheme {
         ),
       ),
       cardTheme: CardThemeData(shape: roundedMd, margin: EdgeInsets.zero),
-      snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+      snackBarTheme: const SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+      ),
       listTileTheme: const ListTileThemeData(
         contentPadding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
       ),
