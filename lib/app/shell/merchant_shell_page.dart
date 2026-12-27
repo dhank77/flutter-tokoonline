@@ -64,7 +64,7 @@ class MerchantDashboardPlaceholderPage extends ConsumerWidget {
       body: EmptyView(
         icon: Icons.dashboard_outlined,
         message: store != null
-            ? 'Toko ${store.slug}.domain.id siap! Ringkasan penjualan & bagikan link toko akan hadir di Fase 2.'
+            ? 'Toko ${store.slug}.${AppBrand.baseDomain} siap! Ringkasan penjualan & bagikan link toko akan hadir di Fase 2.'
             : 'Ringkasan penjualan dan kartu status langganan akan hadir di Fase 2.',
       ),
     );

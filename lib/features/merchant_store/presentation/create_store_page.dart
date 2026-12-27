@@ -139,10 +139,9 @@ class _CreateStorePageState extends ConsumerState<CreateStorePage> {
                           .onSubdomainChanged(value),
                       decoration: InputDecoration(
                         labelText: 'Subdomain Toko',
-                        hintText: 'tokoberkah',
-                        suffixText: '.domain.id',
+                        hintText: 'dapur-kue-sari',
+                        suffixText: '.${AppBrand.baseDomain}',
                         prefixIcon: const Icon(Icons.language_outlined),
-                        border: const OutlineInputBorder(),
                         suffixIcon: _SubdomainStatusIcon(
                           status: state.subdomainStatus,
                         ),
@@ -163,6 +162,39 @@ class _CreateStorePageState extends ConsumerState<CreateStorePage> {
                         return null;
                       },
                     ),
+                    if (state.slug.isNotEmpty) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.md,
+                          vertical: AppSpacing.sm,
+                        ),
+                        decoration: BoxDecoration(
+                          color: context.colors.secondary,
+                          borderRadius: BorderRadius.circular(AppRadius.sm),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.lock_outline,
+                              size: 16,
+                              color: context.colors.onSecondary,
+                            ),
+                            const SizedBox(width: AppSpacing.xs),
+                            Expanded(
+                              child: Text(
+                                'https://${state.slug}.${AppBrand.baseDomain}',
+                                style: context.textTheme.bodySmall?.copyWith(
+                                  color: context.colors.onSecondary,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                     if (state.subdomainMessage != null) ...[
                       const SizedBox(height: AppSpacing.xs),
                       _SubdomainHelperText(

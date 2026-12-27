@@ -102,11 +102,16 @@ class BuyerAccountPage extends ConsumerWidget {
                 children: [
                   Row(
                     children: [
-                      CircleAvatar(
-                        backgroundColor: context.colors.primaryContainer,
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: context.colors.primary,
+                          borderRadius: BorderRadius.circular(AppRadius.md),
+                        ),
                         child: Icon(
                           Icons.storefront_outlined,
-                          color: context.colors.onPrimaryContainer,
+                          color: context.colors.onPrimary,
                         ),
                       ),
                       const SizedBox(width: AppSpacing.md),
@@ -116,7 +121,7 @@ class BuyerAccountPage extends ConsumerWidget {
                           children: [
                             Text(
                               user == null
-                                  ? 'Punya Usaha? Buka Toko Online'
+                                  ? 'Punya Usaha? ${AppBrand.appName}'
                                   : 'Halo, ${user.name}',
                               style: context.textTheme.titleMedium,
                             ),
@@ -125,7 +130,7 @@ class BuyerAccountPage extends ConsumerWidget {
                               user == null
                                   ? 'Dapatkan subdomain sendiri, trial gratis 7 hari.'
                                   : (user.store != null
-                                        ? 'Toko: ${user.store!.name} (${user.store!.slug}.domain.id)'
+                                        ? 'Toko: ${user.store!.name} (${user.store!.slug}.${AppBrand.baseDomain})'
                                         : 'Lanjutkan pembuatan toko pertamamu.'),
                               style: context.textTheme.bodySmall?.copyWith(
                                 color: context.colors.onSurfaceVariant,
@@ -141,10 +146,14 @@ class BuyerAccountPage extends ConsumerWidget {
                     width: double.infinity,
                     child: FilledButton.icon(
                       key: const Key('buyer_account.open_merchant'),
-                      icon: const Icon(Icons.store_outlined),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: context.colors.secondary,
+                        foregroundColor: context.colors.onSecondary,
+                      ),
+                      icon: const Icon(Icons.arrow_forward),
                       label: Text(
                         user == null
-                            ? 'Masuk / Buka Toko Sendiri'
+                            ? 'Buat Toko Gratis / Masuk'
                             : (user.store != null
                                   ? 'Masuk ke Mode Pemilik Toko'
                                   : 'Buat Toko Sekarang'),

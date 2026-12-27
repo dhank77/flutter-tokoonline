@@ -3,13 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:flutter_antigravity_starter_pack/app/router/app_router.dart';
 import 'package:flutter_antigravity_starter_pack/app/theme/app_theme.dart';
+import 'package:flutter_antigravity_starter_pack/app/theme/app_tokens.dart';
 import 'package:flutter_antigravity_starter_pack/app/theme/theme_mode_controller.dart';
 
 /// Widget akar: menyatukan router, tema, dan mode tema.
 class App extends ConsumerWidget {
   const App({super.key});
 
-  static const title = 'Flutter AI Starter';
+  static const title = AppBrand.appName;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

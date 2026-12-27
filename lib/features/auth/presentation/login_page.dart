@@ -77,14 +77,24 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Icon(
-                      Icons.storefront_outlined,
-                      size: 56,
-                      color: context.colors.primary,
+                    Center(
+                      child: Container(
+                        width: 56,
+                        height: 56,
+                        decoration: BoxDecoration(
+                          color: context.colors.primary,
+                          borderRadius: BorderRadius.circular(AppRadius.md),
+                        ),
+                        child: Icon(
+                          Icons.storefront_outlined,
+                          size: 32,
+                          color: context.colors.onPrimary,
+                        ),
+                      ),
                     ),
                     const SizedBox(height: AppSpacing.md),
                     Text(
-                      'Kelola Toko Online Kamu',
+                      AppBrand.appName,
                       style: context.textTheme.headlineSmall,
                       textAlign: TextAlign.center,
                     ),
